@@ -1,0 +1,65 @@
+[project]
+name = "mlkem-simplified"
+version = "1.0.0"
+description = "ML-KEM with additional parameter sets to skip compression and/or the NTT."
+license = "Apache-2.0"
+readme = "README.md"
+authors = [
+    { name = "Erik Brauer", email = "me@evicka.de" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pycryptodome>=4.2.0",
+]
+
+# [project.scripts]
+# mlkem-simplified = "mlkem-simplified:main"
+
+[project.optional-dependencies]
+viz = [
+    "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
+]
+
+[tool.ruff]
+extend-exclude = ["prototypes"]
+
+[tool.ruff.lint]
+preview = true             # many FURB rules are preview-only
+select = [
+  "E", "F", "B", "I",
+  "UP",    # modern syntax
+  "SIM",   # simplifications
+  "C4",    # comprehensions
+  "FURB",  # refurb: idiomatic code
+  "PERF",  # performance
+  "PL",    # pylint, incl. too-many-branches
+  "C90",   # McCabe complexity
+  "RUF",
+]
+ignore = [
+  "line-too-long",
+  "magic-value-comparison",                  # magic numbers, too noisy
+  "ambiguous-unicode-character-string", "ambiguous-unicode-character-docstring", "ambiguous-unicode-character-comment",  # FIPS 203 math symbols in strings, docstrings, comments
+]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pylint]
+max-branches = 12
+max-statements = 50
+max-args = 6
+max-locals = 25           # FIPS 203 algorithms mirror the spec step by step
+
+[tool.ruff.lint.isort]
+known-first-party = ["mlkem_simplified"]
+
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
